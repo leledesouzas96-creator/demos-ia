@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070710">
+<title>VEZQORA | Central de Agentes de IA para Lojistas e Empresas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070710;
+  --card:#111122;
+  --card-2:#17172e;
+  --primary:#7C3AED;
+  --accent:#06B6D4;
+  --emerald:#10B981;
+  --gold:#F59E0B;
+  --text:#F8FAFC;
+  --muted:#94A3B8;
+  --line:rgba(148,163,184,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 80% 0%,rgba(124,58,237,.2),transparent 42%),radial-gradient(circle at 10% 30%,rgba(6,182,212,.14),transparent 38%),var(--bg);color:var(--text);font-family:"Inter",sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.container{width:min(1160px,92%);margin:auto}
+
+.top-bar{background:linear-gradient(90deg,#4C1D95,#7C3AED);padding:10px 16px;text-align:center;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.top-bar a{background:#fff;color:#4C1D95;padding:5px 14px;border-radius:999px;font-size:12px;font-weight:700}
+
+header{border-bottom:1px solid var(--line);background:rgba(7,7,16,.9);backdrop-filter:blur(14px);position:sticky;top:0;z-index:20}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk",sans-serif;font-size:22px;font-weight:700;letter-spacing:2px}
+.brand-badge{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--accent));display:grid;place-items:center;font-size:16px}
+
+.hero{padding:42px 0 28px;text-align:center}
+.hero h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(30px,4.8vw,50px);line-height:1.12;margin:10px auto 14px;max-width:820px}
+.hero p{color:var(--muted);max-width:660px;margin:0 auto 26px;font-size:16px}
+
+/* SELETOR DE AGENTES */
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:32px}
+.tab-btn{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 14px;color:var(--text);text-align:left;cursor:pointer;transition:.25s;display:flex;flex-direction:column;gap:6px}
+.tab-btn:hover{border-color:var(--accent);transform:translateY(-2px)}
+.tab-btn.active{background:linear-gradient(135deg,rgba(124,58,237,.28),rgba(6,182,212,.16));border-color:var(--accent);box-shadow:0 12px 32px rgba(6,182,212,.22)}
+.tab-btn span{font-size:24px}
+.tab-btn strong{font-family:"Space Grotesk",sans-serif;font-size:15px}
+.tab-btn small{color:var(--muted);font-size:12px}
+
+/* PALCO DO AGENTE */
+.stage{display:grid;grid-template-columns:1fr 1.15fr;gap:32px;align-items:start;padding-bottom:64px}
+.showcase{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.showcase-img{width:100%;height:220px;object-fit:cover;display:block;border-bottom:1px solid var(--line)}
+.showcase-body{padding:24px}
+.badge{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(6,182,212,.15);border:1px solid rgba(6,182,212,.4);color:var(--accent);font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+.showcase h2{font-family:"Space Grotesk",sans-serif;font-size:24px;margin:0 0 10px}
+.showcase p{color:var(--muted);font-size:14px;margin:0 0 18px}
+.catalog-list{display:grid;gap:10px}
+.cat-item{background:var(--card-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
+.cat-item strong{display:block;color:#fff}
+.cat-item span{color:var(--muted);font-size:12px}
+.cat-price{font-family:"Space Grotesk",sans-serif;color:var(--gold);font-weight:700;white-space:nowrap}
+
+/* CHAT */
+.chat-card{background:#0D0D1C;border:1.5px solid rgba(168,85,247,.55);border-radius:24px;overflow:hidden;box-shadow:0 24px 65px rgba(0,0,0,.6)}
+.chat-head{background:linear-gradient(135deg,#1E1B4B,#311042);padding:16px 20px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line)}
+.orb{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#E0F2FE,#06B6D4 35%,#7C3AED 78%,#1E1B4B);box-shadow:0 0 18px rgba(6,182,212,.8);animation:pulseOrb 2.6s ease-in-out infinite;flex-shrink:0}
+@keyframes pulseOrb{0%,100%{transform:scale(.94)}50%{transform:scale(1.08)}}
+.chat-head strong{display:block;font-size:15px}
+.chat-head span{font-size:12px;color:#34D399}
+.chat-body{height:360px;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;background:#090914}
+.msg{padding:12px 16px;border-radius:16px;font-size:14px;line-height:1.55;max-width:86%;white-space:pre-wrap}
+.msg.bot{background:var(--card-2);border:1px solid var(--line);color:#F1F5F9;align-self:flex-start;border-bottom-left-radius:4px}
+.msg.user{background:linear-gradient(135deg,var(--primary),#A855F7);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.ticket{margin-top:10px;padding:12px;border-radius:12px;background:#0F291E;border:1px solid var(--emerald);color:#ECFDF5;font-size:13px}
+.chips{padding:10px 14px 6px;display:flex;gap:7px;flex-wrap:wrap;background:#090914;border-top:1px solid var(--line)}
+.chip{border:1px solid var(--line);background:var(--card);color:#E2E8F0;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer}
+.chip:hover{border-color:var(--accent);color:#fff}
+.chat-form{display:flex;gap:8px;padding:12px 14px;background:#0D0D1C;border-top:1px solid var(--line)}
+.chat-form input{flex:1;background:#16162B;border:1px solid var(--line);border-radius:999px;padding:12px 16px;color:#fff;outline:none}
+.chat-form button{border:0;border-radius:999px;padding:0 22px;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;font-weight:700;cursor:pointer}
+
+footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:860px){.tabs{grid-template-columns:repeat(2,1fr)}.stage{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <span>⚡ Laboratório Interativo de Agentes de IA — Desenvolvido por <strong>VEZQORA Tecnologia</strong></span>
+  <a href="https://leledesouzas96-creator.github.io/vezqora-site/#consultor">Quero uma IA na minha empresa ↗</a>
+</div>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="https://leledesouzas96-creator.github.io/vezqora-site/">
+      <div class="brand-badge">V</div>
+      <span>VEZQORA DEMOS</span>
+    </a>
+    <a href="https://leledesouzas96-creator.github.io/vezqora-site/#consultor" style="font-size:13px;font-weight:700;color:var(--accent)">Diagnóstico Grátis ↗</a>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1>Escolha um segmento e teste a IA vendendo ao vivo.</h1>
+    <p>Selecione abaixo um dos 4 modelos prontos que criamos para lojistas, clínicas e prestadores de serviços. Converse no chat e veja como a IA atende, orça e fecha vendas sozinha.</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="selecionarAgente('moda',this)">
+        <span>🛍️</span>
+        <strong>Loja de Roupas & Calçados</strong>
+        <small>Consultor de Vitrine & Looks</small>
+      </button>
+      <button class="tab-btn" onclick="selecionarAgente('auto',this)">
+        <span>🚗</span>
+        <strong>Estética Auto & Oficina</strong>
+        <small>Orçamentista & Agenda 24h</small>
+      </button>
+      <button class="tab-btn" onclick="selecionarAgente('clinica',this)">
+        <span>💈</span>
+        <strong>Barbearia & Clínica</strong>
+        <small>Recepcionista & Triagem VIP</small>
+      </button>
+      <button class="tab-btn" onclick="selecionarAgente('reativacao',this)">
+        <span>🔄</span>
+        <strong>Reativação de Clientes</strong>
+        <small>Gerador de Pós-Venda</small>
+      </button>
+    </div>
+  </section>
+
+  <section class="stage">
+    <div class="showcase">
+      <img id="scImg" class="showcase-img" src="" alt="Demonstração VEZQORA">
+      <div class="showcase-body">
+        <span id="scBadge" class="badge"></span>
+        <h2 id="scTitle"></h2>
+        <p id="scDesc"></p>
+        <div id="scCatalog" class="catalog-list"></div>
+      </div>
+    </div>
+
+    <div class="chat-card">
+      <div class="chat-head">
+        <div class="orb"></div>
+        <div>
+          <strong id="chatName"></strong>
+          <span id="chatRole"></span>
+        </div>
+      </div>
+      <div class="chat-body" id="demoMessages"></div>
+      <div class="chips" id="demoChips"></div>
+      <form class="chat-form" onsubmit="enviarDemo(event)">
+        <input type="text" id="demoInput" placeholder="Digite sua mensagem para testar a IA..." autocomplete="off">
+        <button type="submit">Enviar</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Todos os agentes acima são 100% personalizáveis com os produtos, preços e regras da sua empresa • <strong>VEZQORA Tecnologia</strong>
+</footer>
+
+<script>
+const WORKER_URL='https://vezqoraai.vezqoraai.workers.dev';
+
+const AGENTES={
+  moda:{
+    img:'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80',
+    badge:'Varejo • Moda & Calçados',
+    title:'Consultor de Vitrine & Provador Virtual',
+    desc:'Atende clientes que pedem preço ou tamanho, monta combinações completas para aumentar o ticket médio e reserva peças para retirada ou entrega.',
+    chatName:'Consultor Vitrine IA — Urban Store',
+    chatRole:'● Online • Consulta estoque, tamanhos e reserva peças',
+    welcome:'Olá! Bem-vindo à Urban Store 👟✨ Procura algum tênis, camiseta ou precisa montar um look completo para alguma ocasião hoje?',
+    chips:[
+      'Quero um tênis casual confortável até R$ 350',
+      'Monta um look completo para sair à noite',
+      'Tem camiseta oversized preta no tamanho G?'
+    ],
+    items:[
+      {name:'Tênis Urban Runner Preto/Branco',info:'Numeração 38 ao 43 • Solado amortecedor',price:'R$ 329,90'},
+      {name:'Camiseta Oversized Premium Algodão',info:'Tamanhos P, M, G e GG • Preto / Off-White',price:'R$ 119,90'},
+      {name:'Jaqueta Corta-Vento Impermeável',info:'Tamanhos M, G e GG • Grafite',price:'R$ 249,90'}
+    ],
+    prompt:`[MODO DEMONSTRAÇÃO URBAN STORE — ATENDA EXCLUSIVAMENTE COMO CONSULTOR DE MODA E CALÇADOS]
+Catálogo:
+- Tênis Urban Runner Preto/Branco (38 ao 43): R$ 329,90
+- Camiseta Oversized Premium (P, M, G, GG - Preto/Off-White): R$ 119,90
+- Jaqueta Corta-Vento Impermeável (M, G, GG - Grafite): R$ 249,90
+- Boné Dad Hat Minimalista: R$ 79,90
+Entrega na cidade: R$ 10,00 (Grátis acima de R$ 300,00) ou Retirada na loja grátis.
+Regras: Pergunte tamanho/numeração, sugira uma peça complementar (ex: meia ou boné/camiseta) para aumentar o pedido, peça nome e se é retirada ou entrega. Ao fechar, inclua no final: [RESUMO|Cliente|Itens|Modalidade|Total] sem asteriscos duplos.`
+  },
+  auto:{
+    img:'https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=900&q=80',
+    badge:'Serviços Automotivos • Estética & Oficina',
+    title:'Orçamentista Instantâneo & Agenda 24h',
+    desc:'Qualifica o veículo do cliente, explica cada etapa do serviço, informa o valor exato na hora e já reserva o horário no box sem ocupar sua equipe.',
+    chatName:'Consultor Técnico IA — Prime Auto Detail',
+    chatRole:'● Online • Orçamento automático e agendamento',
+    welcome:'Fala, apaixonado por carros! 🚗✨ Sou o consultor da Prime Auto Detail. Qual serviço você busca hoje (lavagem detalhada, polimento, vitrificação ou higienização interna)?',
+    chips:[
+      'Quanto custa higienização interna completa?',
+      'Quero polimento e vitrificação para um SUV',
+      'Quais horários livres vocês têm amanhã?'
+    ],
+    items:[
+      {name:'Lavagem Detalhada + Cera Carnaúba',info:'Hatch/Sedan R$ 120 • SUV/Caminhonete R$ 150',price:'A partir R$ 120'},
+      {name:'Higienização Interna Completa',info:'Bancos, teto, carpete e oxi-sanitização',price:'R$ 380,00'},
+      {name:'Polimento Técnico + Vitrificação 3 Anos',info:'Proteção cerâmica de alto brilho',price:'R$ 950,00'}
+    ],
+    prompt:`[MODO DEMONSTRAÇÃO PRIME AUTO DETAIL — ATENDA EXCLUSIVAMENTE COMO ORÇAMENTISTA AUTOMOTIVO]
+Tabela de serviços:
+- Lavagem Detalhada + Cera: Hatch/Sedan R$ 120,00 | SUV/Caminhonete R$ 150,00
+- Higienização Interna Completa (bancos, teto, oxi-sanitização): R$ 380,00
+- Polimento Técnico + Vitrificação 3 Anos: R$ 950,00
+Horários disponíveis: Segunda a Sábado, 08:30, 10:30, 13:30 e 15:30.
+Regras: Pergunte o modelo do carro, passe o valor exato, sugira proteção adicional e peça dia/horário e nome para confirmar. Ao agendar, inclua no final: [RESUMO|Cliente|Veiculo e Servico|Dia e Horario|Valor] sem asteriscos duplos.`
+  },
+  clinica:{
+    img:'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=80',
+    badge:'Saúde & Estética • Barbearias e Clínicas',
+    title:'Recepcionista Virtual VIP com Triagem',
+    desc:'Atende pacientes e clientes em segundos, tira dúvidas sobre procedimentos, verifica disponibilidade e garante a agenda cheia sem falhas humanas.',
+    chatName:'Recepcionista IA — Studio Barber & Face',
+    chatRole:'● Online • Agendamento inteligente 24h',
+    welcome:'Olá! Bem-vindo ao Studio Barber & Face 💈✨ Deseja agendar corte, barba, limpeza de pele ou consultar nossos pacotes mensais?',
+    chips:[
+      'Quero agendar Corte + Barba para hoje',
+      'Quanto custa limpeza de pele profunda?',
+      'Como funciona o plano mensal ilimitado?'
+    ],
+    items:[
+      {name:'Corte Degradê + Barba Terapia',info:'Toalha quente, massagem facial e finalização',price:'R$ 75,00'},
+      {name:'Limpeza de Pele Profunda',info:'Extração, peeling de diamante e máscara calmante',price:'R$ 140,00'},
+      {name:'Plano VIP Corte Ilimitado',info:'Corte quantas vezes quiser no mês',price:'R$ 119,90/mês'}
+    ],
+    prompt:`[MODO DEMONSTRAÇÃO STUDIO BARBER & FACE — ATENDA EXCLUSIVAMENTE COMO RECEPCIONISTA]
+Serviços:
+- Corte Masculino: R$ 45,00
+- Corte Degradê + Barba Terapia: R$ 75,00
+- Limpeza de Pele Profunda: R$ 140,00
+- Plano VIP Corte Ilimitado: R$ 119,90/mês
+Horários livres hoje e amanhã: 09:00, 11:00, 14:30, 16:00, 18:30.
+Regras: Seja cordial, apresente valores, sugira o combo ou plano VIP e confirme dia, horário e nome. Ao confirmar, inclua no final: [RESUMO|Cliente|Procedimento|Dia e Horario|Valor] sem asteriscos duplos.`
+  },
+  reativacao:{
+    img:'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80',
+    badge:'Automação de Vendas • Pós-Venda & Retenção',
+    title:'Agente de Reativação de Clientes Sumidos',
+    desc:'Digite o ramo da sua empresa no chat e veja a IA criar na hora mensagens altamente persuasivas para trazer de volta clientes que não compram há meses.',
+    chatName:'Especialista Retenção IA — VEZQORA',
+    chatRole:'● Online • Simulador de recuperação de vendas',
+    welcome:'Olá, empresário! 🚀 Me diga qual é o ramo da sua empresa (ex: pet shop, ótica, academia, restaurante, clínica) que eu crio agora 2 mensagens prontas de reativação para trazer seus clientes antigos de volta!',
+    chips:[
+      'Tenho uma Ótica e quero chamar clientes antigos',
+      'Tenho um Pet Shop (banho e tosa / ração)',
+      'Tenho uma Clínica Odontológica (retorno 6 meses)'
+    ],
+    items:[
+      {name:'Abordagem Amigável de Retorno',info:'Lembra o cliente sem parecer spam',price:'+32% retorno'},
+      {name:'Oferta VIP com Prazo Curto',info:'Gatilho de exclusividade para fechar hoje',price:'Alta conversão'},
+      {name:'Pesquisa Rápida de Satisfação',info:'Reabre conversa com clientes inativos',price:'Automático'}
+    ],
+    prompt:`[MODO DEMONSTRAÇÃO REATIVAÇÃO DE CLIENTES VEZQORA]
+Você é um especialista em recuperação de clientes inativos da VEZQORA. Quando o usuário informar o ramo da empresa dele, gere 2 modelos curtos, naturais e altamente persuasivos de mensagens para enviar a clientes que não compram há mais de 30/60 dias, incluindo gatilho de benefício exclusivo. Ao final, convide ele a implantar essa automação com a VEZQORA. Não use asteriscos duplos.`
+  }
+};
+
+let currentKey='moda';
+let hist=[];
+let busy=false;
+
+function selecionarAgente(key,btn){
+  currentKey=key;
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  const ag=AGENTES[key];
+  document.getElementById('scImg').src=ag.img;
+  document.getElementById('scBadge').textContent=ag.badge;
+  document.getElementById('scTitle').textContent=ag.title;
+  document.getElementById('scDesc').textContent=ag.desc;
+  document.getElementById('chatName').textContent=ag.chatName;
+  document.getElementById('chatRole').textContent=ag.chatRole;
+
+  const cat=document.getElementById('scCatalog');
+  cat.innerHTML=ag.items.map(i=>`
+    <div class="cat-item">
+      <div><strong>${i.name}</strong><span>${i.info}</span></div>
+      <div class="cat-price">${i.price}</div>
+    </div>
+  `).join('');
+
+  const chipsEl=document.getElementById('demoChips');
+  chipsEl.innerHTML=ag.chips.map(c=>`<button type="button" class="chip" onclick="usarChip('${c.replace(/'/g,"\\'")}')">${c}</button>`).join('');
+
+  const msgBox=document.getElementById('demoMessages');
+  msgBox.innerHTML=`<div class="msg bot">${ag.welcome}</div>`;
+  hist=[
+    {role:'user',content:ag.prompt},
+    {role:'assistant',content:'Entendido! Assumindo o papel solicitado agora.'}
+  ];
+}
+
+function usarChip(txt){
+  document.getElementById('demoInput').value=txt;
+  enviarDemo();
+}
+
+function addMsg(text,role,resumo=null){
+  const box=document.getElementById('demoMessages');
+  const div=document.createElement('div');
+  div.className=`msg ${role}`;
+  div.textContent=String(text).replace(/\*\*/g,'');
+  if(resumo){
+    const tk=document.createElement('div');
+    tk.className='ticket';
+    tk.innerHTML=`✅ <strong>REGISTRO AUTOMÁTICO GERADO</strong><br>• ${resumo.join('<br>• ')}`;
+    div.appendChild(tk);
+  }
+  box.appendChild(div);
+  box.scrollTop=box.scrollHeight;
+}
+
+async function enviarDemo(e){
+  if(e)e.preventDefault();
+  const inp=document.getElementById('demoInput');
+  const text=inp.value.trim();
+  if(!text||busy)return;
+  busy=true;
+  inp.value='';
+  addMsg(text,'user');
+  hist.push({role:'user',content:text});
+
+  const box=document.getElementById('demoMessages');
+  const typing=document.createElement('div');
+  typing.className='msg bot';
+  typing.textContent='Processando resposta... ⚡';
+  box.appendChild(typing);
+  box.scrollTop=box.scrollHeight;
+
+  try{
+    const res=await fetch(WORKER_URL,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({message:text,history:hist})
+    });
+    const data=await res.json();
+    typing.remove();
+    let reply=data.reply||'Tente novamente em alguns segundos.';
+    let resumo=null;
+    const m=reply.match(/\[RESUMO\|([^\]]+)\]/i);
+    if(m){
+      reply=reply.replace(m[0],'').trim();
+      resumo=m[1].split('|').map(s=>s.trim());
+    }
+    addMsg(reply,'bot',resumo);
+    hist.push({role:'assistant',content:reply});
+  }catch{
+    typing.remove();
+    addMsg('Falha rápida de conexão. Tente enviar novamente!','bot');
+  }finally{
+    busy=false;
+  }
+}
+
+selecionarAgente('moda',document.querySelector('.tab-btn'));
+</script>
+</body>
+</html>
