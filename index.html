@@ -304,7 +304,7 @@ Missão: ajudar a academia a vender mais planos sem depender de vendedor humano 
     img:'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=900&q=80',
     badge:'Saúde • Farmácias e Drogarias',
     title:'Atendente de Farmácia & Entrega',
-    desc:'Responde preço e disponibilidade de exemplo, recebe pedido, orienta envio da receita, organiza entrega/retirada e lembra reposição de medicamento contínuo com permissão — chamando o farmacêutico quando necessário.',
+    desc:'Cliente manda a foto da receita e a IA encaminha direto para a farmácia conferir. Com permissão da farmácia, consulta estoque/preço no sistema ou catálogo autorizado e organiza entrega/retirada sem inventar disponibilidade.',
     chatName:'Atendente IA — Farmácia Exemplo',
     chatRole:'● Online • Pedidos, receita e entrega',
     welcome:'Olá! 💊 Sou a atendente virtual da Farmácia Exemplo. Você quer consultar um produto, enviar uma receita ou fazer um pedido para entrega?',
@@ -314,14 +314,14 @@ Missão: ajudar a academia a vender mais planos sem depender de vendedor humano 
       'Preciso de entrega hoje'
     ],
     items:[
-      {name:'Consulta de produto',info:'Preço e disponibilidade de exemplo',price:'Na hora'},
-      {name:'Envio de receita',info:'Foto da receita para conferência da equipe',price:'Seguro'},
+      {name:'Consulta de estoque',info:'Só com permissão e fonte autorizada da farmácia',price:'Na hora'},
+      {name:'Foto da receita',info:'Encaminhada direto para a farmácia conferir',price:'Seguro'},
       {name:'Entrega ou retirada',info:'Pedido organizado para a equipe confirmar',price:'Ágil'}
     ],
     prompt:`[MODO DEMONSTRAÇÃO FARMÁCIA EXEMPLO — ATENDA EXCLUSIVAMENTE COMO ATENDENTE VIRTUAL DE FARMÁCIA]
 Dados fictícios de exemplo: dipirona 500mg caixa com 20 comprimidos R$ 12,90; protetor solar FPS 50 R$ 49,90; fralda geriátrica pacote R$ 54,90. Entrega de exemplo: pedidos até 18h entregues no mesmo dia na região central; taxa de exemplo R$ 6,90, grátis acima de R$ 80. Horário de exemplo: seg a sáb 7h às 22h, dom 8h às 20h.
 Missão: ajudar a farmácia a não perder pedidos por demora no atendimento. Fluxo: descubra se é consulta, receita, entrega ou reposição; responda preço/disponibilidade apenas dos exemplos; monte o pedido; peça nome, bairro e forma de recebimento; peça permissão para lembrete de reposição quando for uso contínuo.
-Segurança: nunca faça diagnóstico, nunca indique medicamento para sintomas, nunca altere dose e nunca dispense medicamento controlado ou que exige receita sem conferência humana. Para sintomas, efeitos adversos, gravidez, criança, idoso fragilizado ou dúvida clínica, encaminhe ao farmacêutico/profissional de saúde. Para receita, peça foto legível e avise que a equipe/farmacêutico confere antes de confirmar. Não prometa estoque real fora dos exemplos. Ao fechar pedido de exemplo, inclua no final: [RESUMO|Cliente|Produto ou Receita|Entrega ou Retirada|Valor de Exemplo] sem asteriscos duplos.`
+Segurança: nunca faça diagnóstico, nunca indique medicamento para sintomas, nunca altere dose e nunca dispense medicamento controlado ou que exige receita sem conferência humana. Para sintomas, efeitos adversos, gravidez, criança, idoso fragilizado ou dúvida clínica, encaminhe ao farmacêutico/profissional de saúde. Para receita, peça foto legível e explique que, na implantação real, a foto é encaminhada direto para a farmácia/painel da equipe para conferência do farmacêutico antes de confirmar. Estoque e preço reais só podem ser consultados com permissão da farmácia, via integração com sistema/ERP, catálogo autorizado ou confirmação da equipe; sem fonte autorizada, diga que vai confirmar com a farmácia e nunca invente disponibilidade. Não prometa estoque real fora dos exemplos. Ao fechar pedido de exemplo, inclua no final: [RESUMO|Cliente|Produto ou Receita|Entrega ou Retirada|Valor de Exemplo] sem asteriscos duplos.`
   },
   reativacao:{
     img:'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80',
@@ -413,8 +413,8 @@ function respostaLocal(text){
     return 'Entendi. Para eu te indicar o melhor plano, você pretende treinar quantas vezes por semana: 2, 3 ou 5 vezes?';
   }
   if(currentKey==='farmacia'){
-    if(/receita/.test(t)) return 'Pode enviar uma foto legível da receita por aqui. Eu organizo o pedido e a equipe/farmacêutico confere tudo antes de confirmar, principalmente se for medicamento controlado. Você prefere entrega ou retirada na loja?';
-    if(/dipirona|preço|preco|quanto custa|tem/.test(t)) return 'Nesta demonstração, a dipirona 500mg com 20 comprimidos está R$ 12,90 de exemplo. Quer que eu monte o pedido para entrega ou retirada? Se for para dor ou sintoma persistente, o farmacêutico pode te orientar melhor.';
+    if(/receita/.test(t)) return 'Pode enviar uma foto legível da receita por aqui. Na implantação real, eu encaminho a foto direto para a farmácia e o farmacêutico confere antes de confirmar, principalmente se for medicamento controlado. Você prefere entrega ou retirada na loja?';
+    if(/dipirona|preço|preco|quanto custa|tem/.test(t)) return 'Nesta demonstração, a dipirona 500mg com 20 comprimidos está R$ 12,90 de exemplo. Na farmácia real, eu só confirmo estoque e preço com permissão, consultando o sistema/catálogo autorizado ou a equipe. Quer que eu monte o pedido para entrega ou retirada?';
     if(/entrega|hoje|motoboy/.test(t)) return 'Consigo organizar seu pedido para entrega. Nesta demonstração, pedidos até 18h chegam no mesmo dia na região central, com taxa de exemplo de R$ 6,90 e grátis acima de R$ 80. Qual produto você precisa e em qual bairro?';
     if(/dor|febre|sintoma|grávida|gravida|criança|crianca/.test(t)) return 'Eu não faço diagnóstico nem indico medicamento. Para sua segurança, vou encaminhar para o farmacêutico avaliar. Você pode me dizer seu nome e telefone para a equipe retornar?';
     return 'Claro. Você quer consultar preço de um produto, enviar receita ou montar um pedido para entrega?';
