@@ -373,6 +373,22 @@ function addMsg(text,role,resumo=null){
   box.scrollTop=box.scrollHeight;
 }
 
+
+function respostaLocal(text){
+  const t=text.toLowerCase();
+  if(currentKey==='academia'){
+    if(/caro|preço|preco|valor|quanto custa|mensal/.test(t)) return 'Entendo. Nesta demonstração, os planos de exemplo são: Mensal R$ 119,90 sem fidelidade, Trimestral R$ 99,90/mês e Anual R$ 79,90/mês. Para quem treina 3x por semana, o trimestral sai por cerca de R$ 7,70 por treino. Quer começar sem compromisso com uma aula experimental gratuita amanhã às 18:00 ou 19:30?';
+    if(/pensar|depois|talvez/.test(t)) return 'Claro, sem pressão. O que falta para você decidir: preço, horário ou conhecer a academia primeiro? Se for conhecer, posso reservar uma aula experimental gratuita e você decide depois de treinar.';
+    if(/experimental|amanhã|amanha|agendar|aula/.test(t)) return 'Perfeito! Temos aula experimental gratuita de exemplo amanhã às 07:00, 12:15, 18:00 ou 19:30. Qual horário fica melhor para você? Depois eu peço seu nome para confirmar.';
+    if(/emagrecer|massa|condicionamento|noite|manhã|manha|tarde/.test(t)) return 'Ótimo objetivo! Para criar constância, o ideal é começar com 3 treinos por semana em um horário que você consiga manter. Nesta demonstração, eu indicaria o Plano Trimestral de exemplo por R$ 99,90/mês, porque inclui musculação, aulas e avaliação física. Antes de decidir, quer fazer uma aula experimental gratuita amanhã às 18:00 ou 19:30?';
+    if(/dor|lesão|lesao|joelho|coluna/.test(t)) return 'Obrigado por avisar. Eu não faço diagnóstico, mas a equipe pode adaptar o treino e, se necessário, orientar uma avaliação com profissional de saúde. Quer agendar uma visita para conversar com um professor antes de treinar?';
+    return 'Entendi. Para eu te indicar o melhor plano, você pretende treinar quantas vezes por semana: 2, 3 ou 5 vezes?';
+  }
+  const a=AGENTES[currentKey];
+  const itens=(a.items||[]).map(i=>`${i.name}: ${i.price}`).join('; ');
+  return `Entendi. Nesta demonstração, posso te mostrar estas opções: ${itens}. Qual delas combina mais com o que você procura?`;
+}
+
 async function enviarDemo(e){
   if(e)e.preventDefault();
   const inp=document.getElementById('demoInput');
@@ -398,7 +414,7 @@ async function enviarDemo(e){
     });
     const data=await res.json();
     typing.remove();
-    let reply=data.reply||'Tente novamente em alguns segundos.';
+    let reply=data.reply||respostaLocal(text);
     let resumo=null;
     const m=reply.match(/\[RESUMO\|([^\]]+)\]/i);
     if(m){
@@ -409,7 +425,7 @@ async function enviarDemo(e){
     hist.push({role:'assistant',content:reply});
   }catch{
     typing.remove();
-    addMsg('Falha rápida de conexão. Tente enviar novamente!','bot');
+    const reply=respostaLocal(text); addMsg(reply,'bot'); hist.push({role:'assistant',content:reply});
   }finally{
     busy=false;
   }
