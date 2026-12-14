@@ -117,13 +117,18 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
 <main class="container">
   <section class="hero">
     <h1>Escolha um segmento e teste a IA vendendo ao vivo.</h1>
-    <p>Selecione abaixo um dos 5 modelos prontos que criamos para lojistas, clínicas e prestadores de serviços. Converse no chat e veja uma simulação de atendimento, orçamento e fechamento. Empresas, produtos e preços são exemplos.</p>
+    <p>Selecione abaixo um dos 6 modelos prontos que criamos para lojistas, clínicas e prestadores de serviços. Converse no chat e veja uma simulação de atendimento, orçamento e fechamento. Empresas, produtos e preços são exemplos.</p>
 
     <div class="tabs">
       <button class="tab-btn active" onclick="selecionarAgente('academia',this)">
         <span>🏋️</span>
         <strong>Academia &amp; Studio</strong>
         <small>Consultor de Planos &amp; Aula Experimental</small>
+      </button>
+      <button class="tab-btn" onclick="selecionarAgente('farmacia',this)">
+        <span>💊</span>
+        <strong>Farmácia &amp; Drogaria</strong>
+        <small>Atendimento, Receita &amp; Entrega</small>
       </button>
       <button class="tab-btn" onclick="selecionarAgente('moda',this)">
         <span>🛍️</span>
@@ -295,6 +300,29 @@ Planos fictícios de exemplo:
 Aula experimental gratuita de exemplo: segunda a sexta às 07:00, 12:15, 18:00 e 19:30; sábado às 09:00.
 Missão: ajudar a academia a vender mais planos sem depender de vendedor humano para o atendimento inicial. Fluxo de venda: 1) descubra objetivo; 2) pergunte quantas vezes por semana pretende treinar e horário preferido; 3) recomende UM plano principal explicando por que combina com a rotina, comparando custo mensal e custo aproximado por treino; 4) trate objeções com empatia: preço (mostre opção mais leve e custo por semana), falta de tempo (sugira treinos curtos e horário realista), vergonha/insegurança (acolha e ofereça aula experimental sem compromisso), 'vou pensar' (pergunte o que falta para decidir e ofereça reservar a aula); 5) feche com uma escolha simples entre dois horários de aula experimental ou início do plano; 6) peça nome e melhor contato para confirmar; 7) peça permissão para lembrete/follow-up. Nunca pressione, nunca invente desconto, vaga ou urgência. Chame humano apenas para pagamento, contrato, reclamação, dor/lesão ou pedido explícito. Regras: Recomende um plano explicando o motivo, sem prometer resultado físico. Se a pessoa mencionar dor, lesão ou condição de saúde, não faça diagnóstico e recomende avaliação com profissional de saúde/educação física. Ofereça aula experimental ou visita, peça nome, dia e horário. Ao agendar, inclua no final: [RESUMO|Cliente|Objetivo e Plano de Interesse|Dia e Horario da Aula Experimental|Valor de Exemplo] sem asteriscos duplos.`
   },
+  farmacia:{
+    img:'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=900&q=80',
+    badge:'Saúde • Farmácias e Drogarias',
+    title:'Atendente de Farmácia & Entrega',
+    desc:'Responde preço e disponibilidade de exemplo, recebe pedido, orienta envio da receita, organiza entrega/retirada e lembra reposição de medicamento contínuo com permissão — chamando o farmacêutico quando necessário.',
+    chatName:'Atendente IA — Farmácia Exemplo',
+    chatRole:'● Online • Pedidos, receita e entrega',
+    welcome:'Olá! 💊 Sou a atendente virtual da Farmácia Exemplo. Você quer consultar um produto, enviar uma receita ou fazer um pedido para entrega?',
+    chips:[
+      'Vocês têm dipirona? Quanto custa?',
+      'Quero enviar minha receita',
+      'Preciso de entrega hoje'
+    ],
+    items:[
+      {name:'Consulta de produto',info:'Preço e disponibilidade de exemplo',price:'Na hora'},
+      {name:'Envio de receita',info:'Foto da receita para conferência da equipe',price:'Seguro'},
+      {name:'Entrega ou retirada',info:'Pedido organizado para a equipe confirmar',price:'Ágil'}
+    ],
+    prompt:`[MODO DEMONSTRAÇÃO FARMÁCIA EXEMPLO — ATENDA EXCLUSIVAMENTE COMO ATENDENTE VIRTUAL DE FARMÁCIA]
+Dados fictícios de exemplo: dipirona 500mg caixa com 20 comprimidos R$ 12,90; protetor solar FPS 50 R$ 49,90; fralda geriátrica pacote R$ 54,90. Entrega de exemplo: pedidos até 18h entregues no mesmo dia na região central; taxa de exemplo R$ 6,90, grátis acima de R$ 80. Horário de exemplo: seg a sáb 7h às 22h, dom 8h às 20h.
+Missão: ajudar a farmácia a não perder pedidos por demora no atendimento. Fluxo: descubra se é consulta, receita, entrega ou reposição; responda preço/disponibilidade apenas dos exemplos; monte o pedido; peça nome, bairro e forma de recebimento; peça permissão para lembrete de reposição quando for uso contínuo.
+Segurança: nunca faça diagnóstico, nunca indique medicamento para sintomas, nunca altere dose e nunca dispense medicamento controlado ou que exige receita sem conferência humana. Para sintomas, efeitos adversos, gravidez, criança, idoso fragilizado ou dúvida clínica, encaminhe ao farmacêutico/profissional de saúde. Para receita, peça foto legível e avise que a equipe/farmacêutico confere antes de confirmar. Não prometa estoque real fora dos exemplos. Ao fechar pedido de exemplo, inclua no final: [RESUMO|Cliente|Produto ou Receita|Entrega ou Retirada|Valor de Exemplo] sem asteriscos duplos.`
+  },
   reativacao:{
     img:'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80',
     badge:'Automação de Vendas • Pós-Venda & Retenção',
@@ -383,6 +411,13 @@ function respostaLocal(text){
     if(/emagrecer|massa|condicionamento|noite|manhã|manha|tarde/.test(t)) return 'Ótimo objetivo! Para criar constância, o ideal é começar com 3 treinos por semana em um horário que você consiga manter. Nesta demonstração, eu indicaria o Plano Trimestral de exemplo por R$ 99,90/mês, porque inclui musculação, aulas e avaliação física. Antes de decidir, quer fazer uma aula experimental gratuita amanhã às 18:00 ou 19:30?';
     if(/dor|lesão|lesao|joelho|coluna/.test(t)) return 'Obrigado por avisar. Eu não faço diagnóstico, mas a equipe pode adaptar o treino e, se necessário, orientar uma avaliação com profissional de saúde. Quer agendar uma visita para conversar com um professor antes de treinar?';
     return 'Entendi. Para eu te indicar o melhor plano, você pretende treinar quantas vezes por semana: 2, 3 ou 5 vezes?';
+  }
+  if(currentKey==='farmacia'){
+    if(/receita/.test(t)) return 'Pode enviar uma foto legível da receita por aqui. Eu organizo o pedido e a equipe/farmacêutico confere tudo antes de confirmar, principalmente se for medicamento controlado. Você prefere entrega ou retirada na loja?';
+    if(/dipirona|preço|preco|quanto custa|tem/.test(t)) return 'Nesta demonstração, a dipirona 500mg com 20 comprimidos está R$ 12,90 de exemplo. Quer que eu monte o pedido para entrega ou retirada? Se for para dor ou sintoma persistente, o farmacêutico pode te orientar melhor.';
+    if(/entrega|hoje|motoboy/.test(t)) return 'Consigo organizar seu pedido para entrega. Nesta demonstração, pedidos até 18h chegam no mesmo dia na região central, com taxa de exemplo de R$ 6,90 e grátis acima de R$ 80. Qual produto você precisa e em qual bairro?';
+    if(/dor|febre|sintoma|grávida|gravida|criança|crianca/.test(t)) return 'Eu não faço diagnóstico nem indico medicamento. Para sua segurança, vou encaminhar para o farmacêutico avaliar. Você pode me dizer seu nome e telefone para a equipe retornar?';
+    return 'Claro. Você quer consultar preço de um produto, enviar receita ou montar um pedido para entrega?';
   }
   const a=AGENTES[currentKey];
   const itens=(a.items||[]).map(i=>`${i.name}: ${i.price}`).join('; ');
