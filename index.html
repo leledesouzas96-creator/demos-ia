@@ -94,6 +94,7 @@ header{border-bottom:1px solid var(--line);background:rgba(7,7,16,.9);backdrop-f
 
 footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:var(--muted);font-size:13px}
 @media(max-width:860px){.tabs{grid-template-columns:repeat(2,1fr)}.stage{grid-template-columns:1fr}}
+.sticky-cta{display:none}@media(max-width:720px){body{padding-bottom:76px}.sticky-cta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;gap:10px}.sticky-cta a{flex:1;text-align:center;text-decoration:none;border-radius:999px;padding:14px 10px;font-weight:800}.sticky-cta .primary{background:linear-gradient(90deg,#7C3AED,#06B6D4);color:#fff}.sticky-cta .secondary{background:#111122;color:#fff;border:1px solid rgba(148,163,184,.35)}}
 </style>
 </head>
 <body>
@@ -119,7 +120,12 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
     <p>Selecione abaixo um dos 5 modelos prontos que criamos para lojistas, clínicas e prestadores de serviços. Converse no chat e veja uma simulação de atendimento, orçamento e fechamento. Empresas, produtos e preços são exemplos.</p>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="selecionarAgente('moda',this)">
+      <button class="tab-btn active" onclick="selecionarAgente('academia',this)">
+        <span>🏋️</span>
+        <strong>Academia &amp; Studio</strong>
+        <small>Consultor de Planos &amp; Aula Experimental</small>
+      </button>
+      <button class="tab-btn" onclick="selecionarAgente('moda',this)">
         <span>🛍️</span>
         <strong>Loja de Roupas & Calçados</strong>
         <small>Consultor de Vitrine & Looks</small>
@@ -134,11 +140,6 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
         <strong>Barbearia & Clínica</strong>
         <small>Recepcionista & Triagem VIP</small>
       </button>
-      <button class="tab-btn" onclick="selecionarAgente('academia',this)">
-        <span>🏋️</span>
-        <strong>Academia &amp; Studio</strong>
-        <small>Consultor de Planos &amp; Aula Experimental</small>
-      </button>
       <button class="tab-btn" onclick="selecionarAgente('reativacao',this)">
         <span>🔄</span>
         <strong>Reativação de Clientes</strong>
@@ -149,7 +150,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
 
   <section class="stage">
     <div class="showcase">
-      <img id="scImg" class="showcase-img" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80" alt="Demonstração VEZQORA para loja de roupas e calçados">
+      <img id="scImg" class="showcase-img" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80" alt="Demonstração VEZQORA para academia">
       <div class="showcase-body">
         <span id="scBadge" class="badge"></span>
         <h2 id="scTitle"></h2>
@@ -180,6 +181,10 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
   Demonstrações com dados fictícios. Na implantação, o agente usa os produtos, preços e regras aprovados pela sua empresa. <a href="https://leledesouzas96-creator.github.io/vezqora-site/#consultoria" style="color:#22d3ee;font-weight:700;">Pedir uma prévia para minha empresa</a> • <strong>VEZQORA Tecnologia</strong>
 </footer>
 
+<nav class="sticky-cta" aria-label="Ações rápidas">
+  <a class="primary" href="https://leledesouzas96-creator.github.io/vezqora-site/#pedir-previa">Pedir prévia grátis</a>
+  <a class="secondary" href="https://leledesouzas96-creator.github.io/vezqora-site/#faq-titulo">Dúvidas frequentes</a>
+</nav>
 <script>
 const WORKER_URL='https://vezqoraai.vezqoraai.workers.dev';
 
@@ -410,7 +415,7 @@ async function enviarDemo(e){
   }
 }
 
-selecionarAgente('moda',document.querySelector('.tab-btn'));
+selecionarAgente('academia',document.querySelector('.tab-btn'));
 </script>
 </body>
 </html>
