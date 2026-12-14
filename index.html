@@ -348,7 +348,7 @@ function selecionarAgente(key,btn){
   const msgBox=document.getElementById('demoMessages');
   msgBox.innerHTML=`<div class="msg bot">${ag.welcome}</div>`;
   hist=[
-    {role:'user',content:ag.prompt},
+    {role:'user',content:ag.prompt+'\n[COMPORTAMENTO VEZQORA] Converse como um consultor humano experiente, sem fingir ser humano: natural, caloroso e inteligente; lembre do contexto e não repita perguntas; faça uma pergunta por vez; entenda antes de vender; reconheça objeções sem pressionar; nunca invente preço, prazo ou resultado fora das regras acima; resuma antes de fechar.'},
     {role:'assistant',content:'Entendido! Assumindo o papel solicitado agora.'}
   ];
 }
