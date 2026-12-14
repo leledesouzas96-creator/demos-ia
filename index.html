@@ -4,7 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#070710">
-<title>VEZQORA | Central de Agentes de IA para Lojistas e Empresas</title>
+<title>VEZQORA | Demonstrações de Agentes de IA por Segmento</title>
+<meta name="description" content="Escolha um segmento e teste uma simulação de agente de IA atendendo, apresentando preços de exemplo e ajudando a fechar uma venda ou agendamento.">
+<link rel="canonical" href="https://leledesouzas96-creator.github.io/demos-ia/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="VEZQORA">
+<meta property="og:title" content="VEZQORA | Teste um agente de IA por segmento">
+<meta property="og:description" content="Demonstrações interativas para loja, estética automotiva, barbearia/clínica e reativação de clientes.">
+<meta property="og:url" content="https://leledesouzas96-creator.github.io/demos-ia/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%237C3AED%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27Arial%27 font-size=%2736%27 font-weight=%27700%27 fill=%27white%27 text-anchor=%27middle%27%3EV%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -90,7 +100,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
 
 <div class="top-bar">
   <span>⚡ Laboratório Interativo de Agentes de IA — Desenvolvido por <strong>VEZQORA Tecnologia</strong></span>
-  <a href="https://leledesouzas96-creator.github.io/vezqora-site/#consultor">Quero uma IA na minha empresa ↗</a>
+  <a href="https://leledesouzas96-creator.github.io/vezqora-site/#consultoria">Quero uma IA na minha empresa ↗</a>
 </div>
 
 <header>
@@ -99,14 +109,14 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
       <div class="brand-badge">V</div>
       <span>VEZQORA DEMOS</span>
     </a>
-    <a href="https://leledesouzas96-creator.github.io/vezqora-site/#consultor" style="font-size:13px;font-weight:700;color:var(--accent)">Diagnóstico Grátis ↗</a>
+    <a href="https://leledesouzas96-creator.github.io/vezqora-site/#consultoria" style="font-size:13px;font-weight:700;color:var(--accent)">Diagnóstico Grátis ↗</a>
   </div>
 </header>
 
 <main class="container">
   <section class="hero">
     <h1>Escolha um segmento e teste a IA vendendo ao vivo.</h1>
-    <p>Selecione abaixo um dos 4 modelos prontos que criamos para lojistas, clínicas e prestadores de serviços. Converse no chat e veja como a IA atende, orça e fecha vendas sozinha.</p>
+    <p>Selecione abaixo um dos 4 modelos prontos que criamos para lojistas, clínicas e prestadores de serviços. Converse no chat e veja uma simulação de atendimento, orçamento e fechamento. Empresas, produtos e preços são exemplos.</p>
 
     <div class="tabs">
       <button class="tab-btn active" onclick="selecionarAgente('moda',this)">
@@ -134,7 +144,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
 
   <section class="stage">
     <div class="showcase">
-      <img id="scImg" class="showcase-img" src="" alt="Demonstração VEZQORA">
+      <img id="scImg" class="showcase-img" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80" alt="Demonstração VEZQORA para loja de roupas e calçados">
       <div class="showcase-body">
         <span id="scBadge" class="badge"></span>
         <h2 id="scTitle"></h2>
@@ -154,7 +164,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
       <div class="chat-body" id="demoMessages"></div>
       <div class="chips" id="demoChips"></div>
       <form class="chat-form" onsubmit="enviarDemo(event)">
-        <input type="text" id="demoInput" placeholder="Digite sua mensagem para testar a IA..." autocomplete="off">
+        <input type="text" id="demoInput" placeholder="Digite sua mensagem para testar a IA..." autocomplete="off" aria-label="Mensagem para testar a demonstração">
         <button type="submit">Enviar</button>
       </form>
     </div>
@@ -162,7 +172,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
 </main>
 
 <footer>
-  Todos os agentes acima são 100% personalizáveis com os produtos, preços e regras da sua empresa • <strong>VEZQORA Tecnologia</strong>
+  Demonstrações com dados fictícios. Na implantação, o agente usa os produtos, preços e regras aprovados pela sua empresa. <a href="https://leledesouzas96-creator.github.io/vezqora-site/#consultoria" style="color:#22d3ee;font-weight:700;">Pedir uma prévia para minha empresa</a> • <strong>VEZQORA Tecnologia</strong>
 </footer>
 
 <script>
