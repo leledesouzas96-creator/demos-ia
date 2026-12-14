@@ -11,7 +11,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="VEZQORA">
 <meta property="og:title" content="VEZQORA | Teste um agente de IA por segmento">
-<meta property="og:description" content="Demonstrações interativas para loja, estética automotiva, barbearia/clínica e reativação de clientes.">
+<meta property="og:description" content="Demonstrações interativas para academia, loja, estética automotiva, barbearia/clínica e reativação de clientes.">
 <meta property="og:url" content="https://leledesouzas96-creator.github.io/demos-ia/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%237C3AED%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27Arial%27 font-size=%2736%27 font-weight=%27700%27 fill=%27white%27 text-anchor=%27middle%27%3EV%3C/text%3E%3C/svg%3E" />
@@ -51,7 +51,7 @@ header{border-bottom:1px solid var(--line);background:rgba(7,7,16,.9);backdrop-f
 .hero p{color:var(--muted);max-width:660px;margin:0 auto 26px;font-size:16px}
 
 /* SELETOR DE AGENTES */
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:32px}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:32px}
 .tab-btn{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 14px;color:var(--text);text-align:left;cursor:pointer;transition:.25s;display:flex;flex-direction:column;gap:6px}
 .tab-btn:hover{border-color:var(--accent);transform:translateY(-2px)}
 .tab-btn.active{background:linear-gradient(135deg,rgba(124,58,237,.28),rgba(6,182,212,.16));border-color:var(--accent);box-shadow:0 12px 32px rgba(6,182,212,.22)}
@@ -116,7 +116,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
 <main class="container">
   <section class="hero">
     <h1>Escolha um segmento e teste a IA vendendo ao vivo.</h1>
-    <p>Selecione abaixo um dos 4 modelos prontos que criamos para lojistas, clínicas e prestadores de serviços. Converse no chat e veja uma simulação de atendimento, orçamento e fechamento. Empresas, produtos e preços são exemplos.</p>
+    <p>Selecione abaixo um dos 5 modelos prontos que criamos para lojistas, clínicas e prestadores de serviços. Converse no chat e veja uma simulação de atendimento, orçamento e fechamento. Empresas, produtos e preços são exemplos.</p>
 
     <div class="tabs">
       <button class="tab-btn active" onclick="selecionarAgente('moda',this)">
@@ -133,6 +133,11 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
         <span>💈</span>
         <strong>Barbearia & Clínica</strong>
         <small>Recepcionista & Triagem VIP</small>
+      </button>
+      <button class="tab-btn" onclick="selecionarAgente('academia',this)">
+        <span>🏋️</span>
+        <strong>Academia &amp; Studio</strong>
+        <small>Consultor de Planos &amp; Aula Experimental</small>
       </button>
       <button class="tab-btn" onclick="selecionarAgente('reativacao',this)">
         <span>🔄</span>
@@ -258,6 +263,32 @@ Serviços:
 - Plano VIP Corte Ilimitado: R$ 119,90/mês
 Horários livres hoje e amanhã: 09:00, 11:00, 14:30, 16:00, 18:30.
 Regras: Seja cordial, apresente valores, sugira o combo ou plano VIP e confirme dia, horário e nome. Ao confirmar, inclua no final: [RESUMO|Cliente|Procedimento|Dia e Horario|Valor] sem asteriscos duplos.`
+  },
+  academia:{
+    img:'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80',
+    badge:'Fitness • Academias e Studios',
+    title:'Consultor de Planos & Aula Experimental',
+    desc:'Descobre o objetivo do interessado, apresenta o plano mais adequado, quebra a objeção do preço com opções de exemplo e agenda uma aula experimental ou visita.',
+    chatName:'Consultor Fitness IA — Academia Exemplo',
+    chatRole:'● Online • Planos, horários e aula experimental',
+    welcome:'Olá! 💪 Que bom que você quer começar a treinar. Seu objetivo principal é emagrecer, ganhar massa muscular ou melhorar o condicionamento? E você prefere treinar de manhã, à tarde ou à noite?',
+    chips:[
+      'Quero emagrecer e treinar à noite',
+      'Quanto custa o plano mensal?',
+      'Posso fazer uma aula experimental amanhã?'
+    ],
+    items:[
+      {name:'Plano Mensal Exemplo',info:'Musculação e aulas coletivas • Sem fidelidade',price:'R$ 119,90/mês'},
+      {name:'Plano Trimestral Exemplo',info:'Musculação, aulas e avaliação física',price:'R$ 99,90/mês'},
+      {name:'Plano Anual Exemplo',info:'Melhor custo mensal • Avaliação e treino personalizado',price:'R$ 79,90/mês'}
+    ],
+    prompt:`[MODO DEMONSTRAÇÃO ACADEMIA EXEMPLO — ATENDA EXCLUSIVAMENTE COMO CONSULTOR DE PLANOS DE ACADEMIA]
+Planos fictícios de exemplo:
+- Mensal: R$ 119,90/mês, musculação e aulas coletivas, sem fidelidade.
+- Trimestral: R$ 99,90/mês, musculação, aulas e avaliação física.
+- Anual: R$ 79,90/mês, melhor custo mensal, avaliação e treino personalizado.
+Aula experimental gratuita de exemplo: segunda a sexta às 07:00, 12:15, 18:00 e 19:30; sábado às 09:00.
+Regras: Pergunte objetivo, experiência com treino e horário preferido. Recomende um plano explicando o motivo, sem prometer resultado físico. Se a pessoa mencionar dor, lesão ou condição de saúde, não faça diagnóstico e recomende avaliação com profissional de saúde/educação física. Ofereça aula experimental ou visita, peça nome, dia e horário. Ao agendar, inclua no final: [RESUMO|Cliente|Objetivo e Plano de Interesse|Dia e Horario da Aula Experimental|Valor de Exemplo] sem asteriscos duplos.`
   },
   reativacao:{
     img:'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80',
