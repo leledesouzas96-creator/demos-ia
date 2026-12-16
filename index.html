@@ -95,6 +95,40 @@ header{border-bottom:1px solid var(--line);background:rgba(7,7,16,.9);backdrop-f
 footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:var(--muted);font-size:13px}
 @media(max-width:860px){.tabs{grid-template-columns:repeat(2,1fr)}.stage{grid-template-columns:1fr}}
 .sticky-cta{display:none}@media(max-width:720px){body{padding-bottom:76px}.sticky-cta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;gap:10px}.sticky-cta a{flex:1;text-align:center;text-decoration:none;border-radius:999px;padding:14px 10px;font-weight:800}.sticky-cta .primary{background:linear-gradient(90deg,#7C3AED,#06B6D4);color:#fff}.sticky-cta .secondary{background:#111122;color:#fff;border:1px solid rgba(148,163,184,.35)}}
+
+/* EQUIPE DE AGENTES VEZQORA */
+.team{padding:10px 0 70px}
+.team-head{text-align:center;max-width:760px;margin:0 auto 22px}
+.team-head h2{font-family:"Space Grotesk",sans-serif;font-size:clamp(26px,4vw,40px);margin:8px 0 10px}
+.team-head p{color:var(--muted);margin:0}
+.sim-tag{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(236,72,153,.14);border:1px solid rgba(236,72,153,.45);color:#F9A8D4;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.team-toggle{display:flex;gap:10px;justify-content:center;margin:0 0 20px;flex-wrap:wrap}
+.team-toggle button{border:1.5px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:11px 20px;font-weight:800;cursor:pointer}
+.team-toggle button.active{background:linear-gradient(90deg,#7C3AED,#EC4899);border-color:transparent;color:#fff}
+.office{background:linear-gradient(160deg,#160B2E,#0B0B18 60%);border:1.5px solid rgba(168,85,247,.5);border-radius:26px;padding:22px;box-shadow:0 24px 65px rgba(0,0,0,.55)}
+.office-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.live-pill{display:inline-flex;align-items:center;gap:8px;background:#0F291E;border:1px solid rgba(52,211,153,.5);color:#A7F3D0;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:800;letter-spacing:.6px}
+.live-dot{width:9px;height:9px;border-radius:50%;background:#34D399;animation:pulseOrb 1.8s ease-in-out infinite}
+.office-name{font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:1px}
+.agents{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.agent{text-align:left;background:linear-gradient(165deg,#1B1436,#111122);border:1.5px solid var(--line);border-radius:20px;padding:18px;color:var(--text);cursor:pointer;transition:.22s;transform:perspective(700px) rotateX(2deg)}
+.agent:hover{border-color:#EC4899;transform:translateY(-3px)}
+.agent.active{border-color:#EC4899;box-shadow:0 14px 36px rgba(236,72,153,.28)}
+.agent .ava{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:23px;background:linear-gradient(135deg,#7C3AED,#EC4899);margin-bottom:12px}
+.agent strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:16px}
+.agent .role{color:#F9A8D4;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+.agent .doing{color:var(--muted);font-size:13px;margin:9px 0 0;line-height:1.5}
+.agent .st{display:inline-block;margin-top:12px;color:#34D399;font-size:12px;font-weight:800}
+.team-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:16px}
+.detail,.report{background:#0D0D1C;border:1px solid var(--line);border-radius:20px;padding:20px}
+.detail h3,.report h3{margin:0 0 8px;font-family:"Space Grotesk",sans-serif}
+.detail p,.report p{color:var(--muted);font-size:14px;line-height:1.6}
+.example{background:#16162B;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14px;line-height:1.6;white-space:pre-wrap}
+.report ul{margin:10px 0 0;padding-left:18px;color:#E2E8F0;font-size:14px;line-height:1.75}
+.team-cta{text-align:center;margin-top:22px}
+.team-cta a{display:inline-block;background:linear-gradient(90deg,#7C3AED,#EC4899);color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:14px 28px}
+@media(max-width:860px){.agents{grid-template-columns:repeat(2,1fr)}.team-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.agents{grid-template-columns:1fr}.office{padding:16px}}
 </style>
 </head>
 <body>
@@ -178,6 +212,33 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
         <input type="text" id="demoInput" placeholder="Digite sua mensagem para testar a IA..." autocomplete="off" aria-label="Mensagem para testar a demonstração">
         <button type="submit">Enviar</button>
       </form>
+    </div>
+  </section>
+
+  <section class="team" id="equipe">
+    <div class="team-head">
+      <span class="sim-tag">Simulação interativa</span>
+      <h2>Uma equipe de agentes trabalhando pela sua empresa</h2>
+      <p>Não é um robô só respondendo mensagem. É uma equipe: cada agente cuida de uma parte, o Gestor coordena e você recebe o resumo do dia. Toque num agente para ver o que ele faz.</p>
+    </div>
+    <div class="team-toggle" role="tablist" aria-label="Equipe por segmento">
+      <button id="tgAcademia" class="active" onclick="trocarEquipe('academia')">🏋️ Equipe Academia</button>
+      <button id="tgFarmacia" onclick="trocarEquipe('farmacia')">💊 Equipe Farmácia</button>
+    </div>
+    <div class="office">
+      <div class="office-top">
+        <span class="office-name">VEZQORA • Escritório Virtual</span>
+        <span class="live-pill"><span class="live-dot"></span> 6 AGENTES TRABALHANDO AGORA</span>
+      </div>
+      <div class="agents" id="agentsGrid"></div>
+      <div class="team-grid">
+        <div class="detail" id="agentDetail" aria-live="polite"></div>
+        <div class="report" id="dailyReport"></div>
+      </div>
+    </div>
+    <div class="team-cta">
+      <a href="https://leledesouzas96-creator.github.io/vezqora-site/#pedir-previa">Quero minha equipe em prévia gratuita</a>
+      <p style="color:var(--muted);font-size:13px">Exemplo ilustrativo. Na implantação, tarefas, regras e limites são definidos com a sua empresa. Cliente Fundador: implantação R$ 497 + R$ 297/mês nos 3 primeiros meses.</p>
     </div>
   </section>
 </main>
@@ -467,6 +528,42 @@ async function enviarDemo(e){
 }
 
 selecionarAgente('academia',document.querySelector('.tab-btn'));
+
+const EQUIPES={
+ academia:{report:['Atendimento respondeu interessados fora do horário comercial','Agenda organizou pedidos de aula experimental para a equipe confirmar','Follow-up preparou retorno de quem pediu preço e não respondeu','Analista apontou o horário com mais procura para a gestão decidir'],agents:[
+  {icon:'🧭',name:'Gestor',role:'Coordena a equipe',doing:'Distribui tarefas, evita resposta repetida e chama humano quando precisa.',detail:'O Gestor lê o contexto da conversa, decide qual agente responde e bloqueia promessas que a academia não aprovou, como desconto ou vaga garantida.',example:'Gestor → Vendas: “Interessado quer treinar à noite. Recomende um plano e ofereça aula experimental, sem inventar desconto.”'},
+  {icon:'💬',name:'Atendimento',role:'SAC 24h',doing:'Tira dúvidas de horários, modalidades e estrutura a qualquer hora.',detail:'Responde só com informações aprovadas pela academia e encaminha dor, lesão ou reclamação para a equipe humana.',example:'Cliente: “Vocês abrem domingo?”\nAtendimento: responde o horário real cadastrado e pergunta o objetivo do treino.'},
+  {icon:'🎯',name:'Vendas',role:'Planos sem vendedor parado',doing:'Pergunta objetivo e rotina, recomenda um plano e trata objeções.',detail:'Vende sem pressionar: entende objetivo, horário e frequência antes de indicar o plano mais adequado.',example:'Cliente: “Achei caro.”\nVendas: compara os planos reais, mostra custo por treino e oferece conhecer antes de decidir.'},
+  {icon:'📅',name:'Agenda',role:'Aula experimental',doing:'Coleta nome, contato e horário preferido para a equipe confirmar.',detail:'Organiza o pedido de aula experimental e deixa tudo pronto para a recepção confirmar, sem prometer vaga que não existe.',example:'Agenda: “Prefere conhecer a academia no fim da tarde ou à noite? Deixo seu pedido registrado para confirmação.”'},
+  {icon:'🔁',name:'Follow-up',role:'Quem sumiu, volta',doing:'Retoma, com permissão, quem pediu preço e não respondeu.',detail:'Faz retorno educado e espaçado, só para quem autorizou contato. Sem spam e sem insistência.',example:'Follow-up: “Oi! Você tinha pedido os planos. Quer que eu reserve um horário para conhecer sem compromisso?”'},
+  {icon:'📊',name:'Analista',role:'Resumo para decidir',doing:'Mostra dúvidas frequentes, horários procurados e objeções comuns.',detail:'Transforma conversas em informação para a gestão melhorar oferta, horário e atendimento. Não inventa resultado.',example:'Analista: “A dúvida mais comum hoje foi preço do plano mensal. Sugestão: destacar o trimestral na recepção.”'}
+ ]},
+ farmacia:{report:['Atendimento organizou pedidos para a equipe conferir','Receitas recebidas foram encaminhadas direto para a farmácia','Estoque só foi consultado em fonte autorizada pela farmácia','Casos clínicos foram passados para o farmacêutico'],agents:[
+  {icon:'🧭',name:'Gestor',role:'Coordena a equipe',doing:'Separa pedido simples de caso que exige farmacêutico.',detail:'O Gestor garante a regra de segurança: sintoma, dose, controlado, gravidez ou criança vão para humano responsável.',example:'Gestor → Atendimento: “É pedido de produto conhecido. Colete dados e encaminhe. Dúvida clínica? Chame o farmacêutico.”'},
+  {icon:'💬',name:'Atendimento',role:'SAC 24h',doing:'Informa horário, entrega, retirada e recebe o pedido.',detail:'Responde rápido para a farmácia não perder pedido por demora, usando só dados aprovados.',example:'Cliente: “Entregam no meu bairro?”\nAtendimento: confirma bairro, taxa e prazo cadastrados pela farmácia.'},
+  {icon:'🧾',name:'Receita',role:'Foto direto para a farmácia',doing:'Recebe a foto da receita e encaminha para conferência.',detail:'A IA não lê a receita para indicar remédio nem confirma controlado. Quem confere é a farmácia.',example:'Cliente envia a foto.\nReceita: “Recebido. Encaminhei direto para a farmácia conferir e retornar o orçamento.”'},
+  {icon:'📦',name:'Estoque',role:'Só com permissão',doing:'Consulta preço e disponibilidade em fonte autorizada.',detail:'Estoque real só via sistema, catálogo autorizado ou confirmação da equipe. Sem fonte, a IA não inventa disponibilidade.',example:'Estoque: “Vou confirmar na fonte autorizada da farmácia e já retorno preço e disponibilidade.”'},
+  {icon:'🚚',name:'Entrega',role:'Pedido organizado',doing:'Coleta endereço, forma de pagamento e preferência de horário.',detail:'Deixa o pedido pronto para a equipe separar e entregar, sem fechar venda de item que exige conferência.',example:'Entrega: “Pedido organizado para a equipe separar. Você prefere entrega ou retirada?”'},
+  {icon:'🔁',name:'Reativação',role:'Uso contínuo',doing:'Lembra reposição e retorno, sempre com permissão.',detail:'Ajuda o cliente a não ficar sem o item de uso contínuo, sem indicar medicamento nem alterar dose.',example:'Reativação: “Seu item de uso contínuo está perto de acabar. Quer que a farmácia prepare a reposição?”'}
+ ]}
+};
+let equipeAtual='academia';
+function trocarEquipe(tipo){
+ equipeAtual=tipo;
+ document.getElementById('tgAcademia').classList.toggle('active',tipo==='academia');
+ document.getElementById('tgFarmacia').classList.toggle('active',tipo==='farmacia');
+ const eq=EQUIPES[tipo];
+ document.getElementById('agentsGrid').innerHTML=eq.agents.map((a,i)=>'<button class="agent'+(i===0?' active':'')+'" onclick="verAgente('+i+',this)"><span class="ava">'+a.icon+'</span><strong>'+a.name+'</strong><span class="role">'+a.role+'</span><p class="doing">'+a.doing+'</p><span class="st">● Trabalhando agora</span></button>').join('');
+ document.getElementById('dailyReport').innerHTML='<h3>📋 Relatório do dia</h3><p><strong>Simulação:</strong> exemplo de como o resumo chega para o dono. Não são resultados reais.</p><ul>'+eq.report.map(r=>'<li>'+r+'</li>').join('')+'</ul>';
+ verAgente(0,document.querySelector('.agent'));
+}
+function verAgente(i,btn){
+ document.querySelectorAll('.agent').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ const a=EQUIPES[equipeAtual].agents[i];
+ document.getElementById('agentDetail').innerHTML='<h3>'+a.icon+' '+a.name+' — '+a.role+'</h3><p>'+a.detail+'</p><div class="example">'+a.example+'</div>';
+}
+trocarEquipe('academia');
 </script>
 </body>
 </html>
