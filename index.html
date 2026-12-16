@@ -110,6 +110,8 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
 .live-pill{display:inline-flex;align-items:center;gap:8px;background:#0F291E;border:1px solid rgba(52,211,153,.5);color:#A7F3D0;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:800;letter-spacing:.6px}
 .live-dot{width:9px;height:9px;border-radius:50%;background:#34D399;animation:pulseOrb 1.8s ease-in-out infinite}
 .office-name{font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:1px}
+.office-3d{margin:0 0 18px;border-radius:20px;overflow:hidden;border:1px solid rgba(236,72,153,.35);background:#070710}
+.office-3d img{display:block;width:100%;height:auto;max-height:640px;object-fit:cover;object-position:center}
 .agents{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .agent{text-align:left;background:linear-gradient(165deg,#1B1436,#111122);border:1.5px solid var(--line);border-radius:20px;padding:18px;color:var(--text);cursor:pointer;transition:.22s;transform:perspective(700px) rotateX(2deg)}
 .agent:hover{border-color:#EC4899;transform:translateY(-3px)}
@@ -230,6 +232,9 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
         <span class="office-name">VEZQORA • Escritório Virtual</span>
         <span class="live-pill"><span class="live-dot"></span> 6 AGENTES TRABALHANDO AGORA</span>
       </div>
+      <figure class="office-3d">
+        <img src="assets/vezqora-escritorio-3d.svg" alt="Escritório virtual 3D da VEZQORA em roxo e rosa, com seis agentes de IA trabalhando: Gestor, Atendimento, Vendas, Agenda, Follow-up e Analista" width="1008" height="1165" loading="lazy" decoding="async">
+      </figure>
       <div class="agents" id="agentsGrid"></div>
       <div class="team-grid">
         <div class="detail" id="agentDetail" aria-live="polite"></div>
