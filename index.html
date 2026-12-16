@@ -131,6 +131,32 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
 .team-cta a{display:inline-block;background:linear-gradient(90deg,#7C3AED,#EC4899);color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:14px 28px}
 @media(max-width:860px){.agents{grid-template-columns:repeat(2,1fr)}.team-grid{grid-template-columns:1fr}}
 @media(max-width:480px){.agents{grid-template-columns:1fr}.office{padding:16px}}
+.run-team{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 0 18px}
+.run-team button{border:0;border-radius:999px;padding:15px 30px;background:linear-gradient(90deg,#7C3AED,#EC4899);color:#fff;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 14px 36px rgba(236,72,153,.35)}
+.run-team button:disabled{opacity:.55;cursor:wait}
+.run-team small{color:var(--muted);font-size:12px;text-align:center}
+.live-feed{display:none;background:#070714;border:1px solid rgba(52,211,153,.4);border-radius:20px;padding:18px;margin:0 0 16px;max-height:380px;overflow-y:auto}
+.live-feed.on{display:block}
+.live-feed h3{margin:0 0 4px;font-family:"Space Grotesk",sans-serif;font-size:16px}
+.live-feed .feed-sub{color:var(--muted);font-size:12px;margin:0 0 12px}
+.feed-item{display:flex;gap:10px;padding:10px 12px;border-radius:14px;background:#12122A;border:1px solid var(--line);margin-bottom:8px;font-size:14px;line-height:1.55;animation:feedIn .35s ease}
+.feed-item .fi-ava{flex:0 0 34px;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#7C3AED,#EC4899);font-size:17px}
+.feed-item.client{background:#0B2233;border-color:rgba(34,211,238,.4)}
+.feed-item.client .fi-ava{background:linear-gradient(135deg,#0891B2,#22D3EE)}
+.feed-item strong{color:#F9A8D4}
+.feed-item.client strong{color:#67E8F9}
+@keyframes feedIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.agent .st.wait{color:#94A3B8}
+.agent .st.work{color:#FBBF24}
+.agent .st.done{color:#34D399}
+.agent.working{border-color:#FBBF24;box-shadow:0 0 0 2px rgba(251,191,36,.35),0 14px 36px rgba(251,191,36,.18)}
+.agent.done{border-color:rgba(52,211,153,.65)}
+.progress{height:8px;border-radius:999px;background:#1E1B3A;overflow:hidden;margin:0 0 16px;display:none}
+.progress.on{display:block}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7C3AED,#EC4899,#34D399);transition:width .5s ease}
+.report li{animation:feedIn .35s ease}
+@media(prefers-reduced-motion:reduce){.feed-item,.report li{animation:none}.progress i{transition:none}}
+
 </style>
 </head>
 <body>
@@ -235,6 +261,12 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
       <figure class="office-3d">
         <img src="assets/vezqora-escritorio-3d.svg" alt="Escritório virtual 3D da VEZQORA em roxo e rosa, com seis agentes de IA trabalhando: Gestor, Atendimento, Vendas, Agenda, Follow-up e Analista" width="1008" height="1165" loading="lazy" decoding="async">
       </figure>
+      <div class="run-team">
+        <button id="runTeamBtn" onclick="colocarEquipeParaTrabalhar()">▶ Colocar equipe para trabalhar</button>
+        <small>Demonstração ao vivo com cliente e dados de exemplo. Na sua empresa, a equipe usa seus dados, regras e limites reais.</small>
+      </div>
+      <div class="progress" id="teamProgress" aria-hidden="true"><i id="teamProgressBar"></i></div>
+      <div class="live-feed" id="liveFeed" aria-live="polite"></div>
       <div class="agents" id="agentsGrid"></div>
       <div class="team-grid">
         <div class="detail" id="agentDetail" aria-live="polite"></div>
@@ -553,7 +585,12 @@ const EQUIPES={
  ]}
 };
 let equipeAtual='academia';
+let simToken=0,simRodando=false;
 function trocarEquipe(tipo){
+ simToken++;simRodando=false;
+ const rb=document.getElementById('runTeamBtn');if(rb){rb.disabled=false;rb.textContent='▶ Colocar equipe para trabalhar';}
+ const lf=document.getElementById('liveFeed');if(lf){lf.className='live-feed';lf.innerHTML='';}
+ const tp=document.getElementById('teamProgress');if(tp)tp.className='progress';
  equipeAtual=tipo;
  document.getElementById('tgAcademia').classList.toggle('active',tipo==='academia');
  document.getElementById('tgFarmacia').classList.toggle('active',tipo==='farmacia');
@@ -569,6 +606,76 @@ function verAgente(i,btn){
  document.getElementById('agentDetail').innerHTML='<h3>'+a.icon+' '+a.name+' — '+a.role+'</h3><p>'+a.detail+'</p><div class="example">'+a.example+'</div>';
 }
 trocarEquipe('academia');
+const CENARIOS={
+ academia:[
+  {agente:0,msg:'<strong>Gestor:</strong> Novo interessado chegou fora do horário. Atendimento, receba. Vendas, prepare a recomendação. Ninguém promete desconto ou vaga sem aprovação.'},
+  {cliente:true,msg:'<strong>Cliente de exemplo:</strong> “Oi! Quero emagrecer e só consigo treinar à noite. Quanto custa?”'},
+  {agente:1,msg:'<strong>Atendimento:</strong> “Boa noite! Temos treinos à noite sim. Quantas vezes por semana você consegue vir? Assim indico o plano certo.”'},
+  {agente:2,msg:'<strong>Vendas:</strong> “Para 3 treinos por semana, o plano trimestral de exemplo (R$ 99,90/mês) costuma sair melhor que o mensal. Quer conhecer a academia antes de decidir, sem compromisso?”'},
+  {cliente:true,msg:'<strong>Cliente de exemplo:</strong> “Quero sim. Pode ser amanhã à noite?”'},
+  {agente:3,msg:'<strong>Agenda:</strong> “Perfeito. Deixei seu pedido de aula experimental registrado para amanhã à noite. A recepção confirma o horário exato com você.”',report:'Agenda registrou pedido de aula experimental para a recepção confirmar'},
+  {agente:4,msg:'<strong>Follow-up:</strong> Programou, com permissão, um retorno educado para amanhã caso o cliente não confirme. Sem spam, sem insistência.',report:'Follow-up programado com permissão, sem spam'},
+  {agente:5,msg:'<strong>Analista:</strong> Registrou para a gestão: procura por treino à noite e dúvida de preço. Isso ajuda a decidir horário e oferta, sem inventar resultado.',report:'Analista registrou procura à noite e dúvida de preço para a gestão'},
+  {agente:0,msg:'<strong>Gestor:</strong> Equipe terminou. Interessado atendido, aula encaminhada e resumo pronto para o dono. Nenhuma promessa fora das regras.',report:'Gestor fechou o atendimento e entregou o resumo ao dono'}
+ ],
+ farmacia:[
+  {agente:0,msg:'<strong>Gestor:</strong> Pedido novo chegou. Atendimento, receba. Se for sintoma, dose ou controlado, chama o farmacêutico. Receita vai direto para a farmácia conferir.'},
+  {cliente:true,msg:'<strong>Cliente de exemplo:</strong> “Oi, vocês entregam no meu bairro? Tenho uma receita para orçar.”'},
+  {agente:1,msg:'<strong>Atendimento:</strong> “Olá! Entregamos sim, conforme bairro e taxa cadastrados pela farmácia. Pode enviar a foto da receita que encaminho para conferência.”'},
+  {agente:2,msg:'<strong>Receita:</strong> Foto recebida e encaminhada direto para a farmácia. A IA não indica remédio nem confirma item controlado: quem confere é o farmacêutico.',report:'Receita encaminhada direto para a farmácia conferir'},
+  {agente:3,msg:'<strong>Estoque:</strong> Preço e disponibilidade só serão confirmados em fonte autorizada pela farmácia (sistema, catálogo ou equipe). Sem inventar estoque.',report:'Estoque aguardando fonte autorizada, sem inventar disponibilidade'},
+  {agente:4,msg:'<strong>Entrega:</strong> Pedido organizado com bairro e preferência de entrega/retirada, pronto para a equipe separar após a conferência.',report:'Pedido organizado para a equipe separar após conferência'},
+  {agente:5,msg:'<strong>Reativação:</strong> Se o cliente autorizar, programa lembrete de reposição de uso contínuo. Sem indicar medicamento nem alterar dose.',report:'Lembrete de reposição só com permissão do cliente'},
+  {agente:0,msg:'<strong>Gestor:</strong> Equipe terminou. Pedido organizado, receita com a farmácia e resumo pronto. Caso clínico sempre com humano responsável.',report:'Gestor fechou o pedido e entregou o resumo ao dono'}
+ ]
+};
+const espera=ms=>new Promise(r=>setTimeout(r,ms));
+function statusAgente(i,classe,texto){
+ const card=document.querySelectorAll('.agent')[i];if(!card)return;
+ card.classList.remove('working','done');
+ if(classe==='work')card.classList.add('working');
+ if(classe==='done')card.classList.add('done');
+ const st=card.querySelector('.st');if(st){st.className='st '+classe;st.textContent=texto;}
+}
+async function colocarEquipeParaTrabalhar(){
+ if(simRodando)return;
+ simRodando=true;const token=++simToken;
+ const btn=document.getElementById('runTeamBtn');
+ const feed=document.getElementById('liveFeed');
+ const prog=document.getElementById('teamProgress');
+ const bar=document.getElementById('teamProgressBar');
+ const eq=EQUIPES[equipeAtual];
+ const cenario=CENARIOS[equipeAtual];
+ btn.disabled=true;btn.textContent='⏳ Equipe trabalhando...';
+ feed.className='live-feed on';
+ feed.innerHTML='<h3>🔴 Escritório trabalhando ao vivo</h3><p class="feed-sub">Demonstração com cliente e dados de exemplo — veja cada agente fazendo a sua tarefa.</p>';
+ prog.className='progress on';bar.style.width='0%';
+ eq.agents.forEach((a,i)=>statusAgente(i,'wait','○ Aguardando tarefa'));
+ document.getElementById('dailyReport').innerHTML='<h3>📋 Relatório do dia</h3><p><strong>Simulação ao vivo:</strong> o relatório vai sendo preenchido conforme a equipe trabalha. Não são resultados reais.</p><ul id="reportList"></ul>';
+ const reportList=document.getElementById('reportList');
+ await espera(700);if(token!==simToken)return;
+ for(let passo=0;passo<cenario.length;passo++){
+  const etapa=cenario[passo];
+  if(etapa.cliente){
+   feed.insertAdjacentHTML('beforeend','<div class="feed-item client"><span class="fi-ava">🙋</span><div>'+etapa.msg+'</div></div>');
+  }else{
+   const a=eq.agents[etapa.agente];
+   statusAgente(etapa.agente,'work','● Trabalhando agora...');
+   verAgente(etapa.agente,document.querySelectorAll('.agent')[etapa.agente]);
+   await espera(1100);if(token!==simToken)return;
+   feed.insertAdjacentHTML('beforeend','<div class="feed-item"><span class="fi-ava">'+a.icon+'</span><div>'+etapa.msg+'</div></div>');
+   statusAgente(etapa.agente,'done','✓ Tarefa concluída');
+   if(etapa.report&&reportList)reportList.insertAdjacentHTML('beforeend','<li>'+etapa.report+'</li>');
+  }
+  feed.scrollTop=feed.scrollHeight;
+  bar.style.width=Math.round(((passo+1)/cenario.length)*100)+'%';
+  await espera(900);if(token!==simToken)return;
+ }
+ feed.insertAdjacentHTML('beforeend','<div class="feed-item"><span class="fi-ava">✅</span><div><strong>Equipe concluiu a demonstração.</strong> Na implantação real, cada agente trabalha com os dados, regras e limites aprovados pela sua empresa.</div></div>');
+ feed.scrollTop=feed.scrollHeight;
+ btn.disabled=false;btn.textContent='↻ Rodar a demonstração de novo';
+ simRodando=false;
+}
 </script>
 </body>
 </html>
