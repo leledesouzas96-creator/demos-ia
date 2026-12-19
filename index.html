@@ -252,6 +252,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
     <div class="team-toggle" role="tablist" aria-label="Equipe por segmento">
       <button id="tgAcademia" class="active" onclick="trocarEquipe('academia')">🏋️ Equipe Academia</button>
       <button id="tgFarmacia" onclick="trocarEquipe('farmacia')">💊 Equipe Farmácia</button>
+      <button id="tgComercial" onclick="trocarEquipe('comercial')">🚀 Equipe Comercial</button>
     </div>
     <div class="office">
       <div class="office-top">
@@ -567,6 +568,15 @@ async function enviarDemo(e){
 selecionarAgente('academia',document.querySelector('.tab-btn'));
 
 const EQUIPES={
+ comercial:{report:['SAC atendeu interessados fora do horário e separou os quentes','Anúncios manteve ofertas só com preço autorizado pelo dono','Criativo deixou post pronto para aprovação','ADS acompanhou custo por interessado dentro do limite aprovado','Analista apontou onde a empresa perde venda'],agents:[
+  {icon:'🧭',name:'Gestor',role:'Coordena a equipe',doing:'Distribui tarefas, cuida das regras e entrega o relatório ao dono.',detail:'O Gestor decide quem responde, bloqueia promessa não aprovada (desconto, prazo, estoque) e chama uma pessoa quando o caso pede.',example:'Gestor → SAC: “Cliente chamou à noite. Atenda com preço autorizado e separe para a equipe confirmar.”'},
+  {icon:'🎧',name:'SAC 24h',role:'Atendimento ao cliente',doing:'Responde dúvida, reclamação e pedido a qualquer hora.',detail:'Atende com as informações aprovadas pela empresa, registra o pedido completo e encaminha caso sensível para humano.',example:'SAC: “Boa noite! Posso te passar as opções e já deixar seu pedido organizado para a equipe confirmar.”'},
+  {icon:'📊',name:'Analista',role:'Números do negócio',doing:'Aponta procura, pico de horário e motivo de perda.',detail:'Transforma conversa e venda em leitura simples: o que mais procuram, quando chamam e onde desistem.',example:'Analista → Gestor: “A maior procura é à noite e a dúvida que mais trava é preço. Sugiro destacar a condição aprovada.”'},
+  {icon:'📣',name:'Anúncios',role:'Ofertas e catálogo',doing:'Mantém oferta, produto e preço autorizado organizados.',detail:'Cuida da vitrine digital: produto certo, foto, descrição e só condição aprovada pelo dono. Nada de preço inventado.',example:'Anúncios: “Oferta atualizada com o preço que o dono aprovou. Sem desconto fora da regra.”'},
+  {icon:'🎨',name:'Criativo',role:'Posts e campanhas',doing:'Cria arte e texto para atrair cliente.',detail:'Monta post e campanha no tom da empresa e deixa pronto para o dono aprovar antes de publicar.',example:'Criativo: “Post de amanhã pronto: foto do produto, chamada direta e link para pedir prévia/atendimento.”'},
+  {icon:'🎯',name:'ADS',role:'Tráfego pago',doing:'Acompanha campanha e custo por interessado.',detail:'Observa quanto custa cada interessado, pausa o que está caro e mantém o que traz cliente, sempre dentro do limite aprovado.',example:'ADS → Gestor: “Campanha dentro do limite. O anúncio B traz interessado mais barato; recomendo concentrar nele.”'}
+ ]},
+ 
  academia:{report:['Atendimento respondeu interessados fora do horário comercial','Agenda organizou pedidos de aula experimental para a equipe confirmar','Follow-up preparou retorno de quem pediu preço e não respondeu','Analista apontou o horário com mais procura para a gestão decidir'],agents:[
   {icon:'🧭',name:'Gestor',role:'Coordena a equipe',doing:'Distribui tarefas, evita resposta repetida e chama humano quando precisa.',detail:'O Gestor lê o contexto da conversa, decide qual agente responde e bloqueia promessas que a academia não aprovou, como desconto ou vaga garantida.',example:'Gestor → Vendas: “Interessado quer treinar à noite. Recomende um plano e ofereça aula experimental, sem inventar desconto.”'},
   {icon:'💬',name:'Atendimento',role:'SAC 24h',doing:'Tira dúvidas de horários, modalidades e estrutura a qualquer hora.',detail:'Responde só com informações aprovadas pela academia e encaminha dor, lesão ou reclamação para a equipe humana.',example:'Cliente: “Vocês abrem domingo?”\nAtendimento: responde o horário real cadastrado e pergunta o objetivo do treino.'},
@@ -594,6 +604,7 @@ function trocarEquipe(tipo){
  equipeAtual=tipo;
  document.getElementById('tgAcademia').classList.toggle('active',tipo==='academia');
  document.getElementById('tgFarmacia').classList.toggle('active',tipo==='farmacia');
+ const tc=document.getElementById('tgComercial');if(tc)tc.classList.toggle('active',tipo==='comercial');
  const eq=EQUIPES[tipo];
  document.getElementById('agentsGrid').innerHTML=eq.agents.map((a,i)=>'<button class="agent'+(i===0?' active':'')+'" onclick="verAgente('+i+',this)"><span class="ava">'+a.icon+'</span><strong>'+a.name+'</strong><span class="role">'+a.role+'</span><p class="doing">'+a.doing+'</p><span class="st">● Trabalhando agora</span></button>').join('');
  document.getElementById('dailyReport').innerHTML='<h3>📋 Relatório do dia</h3><p><strong>Simulação:</strong> exemplo de como o resumo chega para o dono. Não são resultados reais.</p><ul>'+eq.report.map(r=>'<li>'+r+'</li>').join('')+'</ul>';
@@ -607,6 +618,17 @@ function verAgente(i,btn){
 }
 trocarEquipe('academia');
 const CENARIOS={
+ comercial:[
+  {agente:0,msg:'<strong>Gestor:</strong> Cliente chamou fora do horário. SAC, atenda. Anúncios, confira a oferta autorizada. Ninguém promete desconto sem aprovação.'},
+  {cliente:true,msg:'<strong>Cliente de exemplo:</strong> “Oi! Vi o anúncio de vocês. Ainda tem? Quanto fica?”'},
+  {agente:1,msg:'<strong>SAC 24h:</strong> “Boa noite! Tem sim, pelo catálogo aprovado. Posso te mostrar as opções e deixar seu pedido organizado?”'},
+  {agente:3,msg:'<strong>Anúncios:</strong> Oferta conferida: produto e preço são os que o dono autorizou, sem condição inventada.'},
+  {agente:4,msg:'<strong>Criativo:</strong> Post de amanhã pronto para aprovação, com a mesma oferta que o cliente viu.'},
+  {agente:5,msg:'<strong>ADS:</strong> Esse interessado veio do anúncio mais barato. Campanha segue dentro do limite aprovado.',report:'ADS manteve campanha dentro do limite e apontou o anúncio eficiente'},
+  {agente:2,msg:'<strong>Analista:</strong> Procura maior à noite. Quem responde rápido nessa hora fecha mais pedido.',report:'Analista apontou pico de procura à noite para a gestão'},
+  {agente:0,msg:'<strong>Gestor:</strong> Equipe terminou. Cliente atendido, pedido organizado e resumo pronto para o dono.',report:'Gestor fechou o turno e entregou o resumo ao dono'}
+ ],
+ 
  academia:[
   {agente:0,msg:'<strong>Gestor:</strong> Novo interessado chegou fora do horário. Atendimento, receba. Vendas, prepare a recomendação. Ninguém promete desconto ou vaga sem aprovação.'},
   {cliente:true,msg:'<strong>Cliente de exemplo:</strong> “Oi! Quero emagrecer e só consigo treinar à noite. Quanto custa?”'},
